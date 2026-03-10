@@ -68,6 +68,10 @@ Widget _passwordField(TextEditingController controller, bool isLoginFailed) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Login successful! Welcome, ${user1.nama}.')),
       );
+      Navigator.pushReplacement(      // ← move it here
+      context,
+      MaterialPageRoute(builder: (context) => Root(nama: user1.nama)),
+    );
     } else {
       setState(() {
         isLoginFailed = true;
@@ -94,69 +98,82 @@ Widget _passwordField(TextEditingController controller, bool isLoginFailed) {
         ],
         backgroundColor: Colors.amberAccent,
       ),
-      body: Center(
-        child: Center(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Card(
-                elevation: 8,
-                child: Container(
-                  width: 500,
-                  padding: EdgeInsets.all(40),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
 
-                      Text(
-                        'LOGIN',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      SizedBox(height: 40),
-                      _usernameField(_usernameController, isLoginFailed),
-                      SizedBox(height: 20),
-                      _passwordField(_passwordController, isLoginFailed),
-                      SizedBox(height: 20),
-                      
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed : () {
-                            if (isLoggedIn) {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(builder: (context) => Root(nama: user1.nama)),
-                              );
-                            } else {
-                              _login();
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.pinkAccent,
-                          ),
-                          child: Text(
+      body: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/callofthenight.jpg'),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Center(
+            child: Center(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Card(
+                    elevation: 8,
+                    child: Container(
+                      width: 500,
+                      padding: EdgeInsets.all(40),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+
+                          Text(
                             'LOGIN',
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              color: Colors.black87,
                             ),
                           ),
-                        ),
+                          SizedBox(height: 40),
+                          _usernameField(_usernameController, isLoginFailed),
+                          SizedBox(height: 20),
+                          _passwordField(_passwordController, isLoginFailed),
+                          SizedBox(height: 20),
+                          
+                          SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: ElevatedButton(
+                              onPressed : () {
+                                if (isLoggedIn) {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => Root(nama: user1.nama)),
+                                  );
+                                } else {
+                                  _login();
+                                }
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.pinkAccent,
+                              ),
+                              child: Text(
+                                'LOGIN',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 20),
+                        ],
                       ),
-                      SizedBox(height: 20),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

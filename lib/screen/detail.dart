@@ -10,6 +10,7 @@ class MovieDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.amberAccent,
         title: Text(movie.title),
       ),
       body: SingleChildScrollView(
