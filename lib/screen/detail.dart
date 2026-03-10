@@ -14,34 +14,52 @@ class MovieDetailPage extends StatelessWidget {
         title: Text(movie.title),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Centered poster image
             Center(
               child: Image.network(
                 movie.imgUrl,
-                height: 300,
+                height: 500,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) =>
                     const Icon(Icons.broken_image, size: 100),
               ),
             ),
-            const SizedBox(height: 16),
-            Text(movie.title,
-                style:
-                    const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text('Year: ${movie.year}'),
-            Text('Genre: ${movie.genre}'),
-            Text('Director: ${movie.director}'),
-            Text('Rating: ${movie.rating}'),
-            const SizedBox(height: 8),
-            Text('Casts: ${movie.casts.join(', ')}'),
-            const SizedBox(height: 8),
-            const Text('Synopsis:',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            Text(movie.synopsis),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title (year)
+                  Text(
+                    '${movie.title} (${movie.year})',
+                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  // Directed by
+                  Text('Directed by ${movie.director}'),
+                  const SizedBox(height: 12),
+                  // Synopsis
+                  Text(movie.synopsis),
+                  const SizedBox(height: 12),
+                  // Genre
+                  Text('Genre: ${movie.genre}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  // Casts
+                  Text('Casts : ${movie.casts.join(', ')}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  // Rating
+                  Row(
+                    children: [
+                      const Icon(Icons.star, color: Colors.amber, size: 18),
+                      const SizedBox(width: 4),
+                      Text('Rated ${movie.rating}/10'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

@@ -30,6 +30,8 @@ class _MovieListPageState extends State<MovieListPage> {
         itemCount: movieList.length,
         itemBuilder: (context, index) {
           final movie = movieList[index];
+          final bool added = addedMovies.contains(index);
+
           return GestureDetector(
             onTap: () {
               Navigator.push(
@@ -39,16 +41,31 @@ class _MovieListPageState extends State<MovieListPage> {
                 ),
               );
             },
-            child: ListTile(
-              title: Text(movie.title),
-              subtitle: Text('⭐ ${movie.rating} • ${movie.genre}'),
-              leading: Image.network(
-                movie.imgUrl,
-                width: 50,
-                height: 50,
-                fit: BoxFit.cover,
+            child: Card(
+              shape: const RoundedRectangleBorder(),
+              margin: const EdgeInsets.symmetric(vertical: 4),
+              child: ListTile(
+                leading: Image.network(
+                  movie.imgUrl,
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                ),
+                title: Text('${movie.title} (${movie.year})'),
+                subtitle: Text('${movie.genre}\n⭐ ${movie.rating}/10'),
+                isThreeLine: true,
+                trailing: IconButton(
+                  icon: Icon(
+                    added ? Icons.bookmark : Icons.bookmark_border,
+                    color: added ? Colors.blue : Colors.grey,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      added ? addedMovies.remove(index) : addedMovies.add(index);
+                    });
+                  },
+                ),
               ),
-              trailing: const Icon(Icons.arrow_forward_ios, color: Colors.black54),
             ),
           );
         },
